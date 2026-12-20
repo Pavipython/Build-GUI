@@ -33,9 +33,13 @@ def deliver():
 
     quantity=int(dropdown.get())
 
+    size=switch.get()
+
     total=price*quantity
 
     totalprice.config(text="the total price you have to pay is : "+str(total))
+
+    order.config(text="you have ordered: "+" "+str(pizza)+" "+str(quantity)+" "+str(size))
 
 
 pizzachoice=Label(window,text="Choose a pizza topping :",font=("Arial",20))
@@ -65,6 +69,9 @@ total=Button(window,text="submit",font=("Calibre",20),command=deliver)
 total.place(x=200,y=300)
 
 totalprice=Label(window,text="total price: ",font=("Calibre",20))
-totalprice.place(x=0,y=450)
+totalprice.place(x=260,y=450)
+
+order=Label(window,text="order: ",font=("calibre",20))
+order.place(x=300,y=375)
 
 window.mainloop()
